@@ -4,6 +4,68 @@ All notable changes to `modelaudit-picklescan` will be documented in this file.
 
 Features and fixes increment the patch version. Breaking changes increment the minor version during 0.x. See the [version policy](../../docs/agents/release-process.md#version-scheme-0ver).
 
+## [0.3.0](https://github.com/CaffeeLake/modelaudit/compare/modelaudit-picklescan-v0.2.1...modelaudit-picklescan-v0.3.0) (2026-12-31)
+
+
+### ⚠ BREAKING CHANGES
+
+* retain distinct archive findings across both packages and rotate the cache schema ([#2355](https://github.com/CaffeeLake/modelaudit/issues/2355))
+* ModelAudit and PickleScan require Python 3.11 or newer.
+
+### Features
+
+* **python:** support standard CPython 3.14 in ModelAudit ([#1908](https://github.com/CaffeeLake/modelaudit/issues/1908)) ([58a6784](https://github.com/CaffeeLake/modelaudit/commit/58a67841beb8eab124dcfad457bb281597d50e75))
+* **release:** build reviewed package notes with Towncrier ([#1981](https://github.com/CaffeeLake/modelaudit/issues/1981)) ([828ee0a](https://github.com/CaffeeLake/modelaudit/commit/828ee0ac4ca180b40357c0fb3cc68b3d19b70652))
+* require Python 3.11 or newer ([#2179](https://github.com/CaffeeLake/modelaudit/issues/2179)) ([318123a](https://github.com/CaffeeLake/modelaudit/commit/318123ac6661a80390905339a635b4c67388eb05))
+* support CPython 3.15 and detect deferred imports in pickle scans ([#2059](https://github.com/CaffeeLake/modelaudit/issues/2059)) ([59ea813](https://github.com/CaffeeLake/modelaudit/commit/59ea813feafac3b405a745bb2500b1db119fb182))
+
+
+### Bug Fixes
+
+* bound trusted pickle probe work and isolate scanner tests ([#2177](https://github.com/CaffeeLake/modelaudit/issues/2177)) ([a668b18](https://github.com/CaffeeLake/modelaudit/commit/a668b185b39b525ab04394e726c271a009179261))
+* **ci:** restore Click 8.5 scanning and Windows fixtures ([#1906](https://github.com/CaffeeLake/modelaudit/issues/1906)) ([f996f12](https://github.com/CaffeeLake/modelaudit/commit/f996f12c7f3b3f338844a4380639cadc095a9c1f))
+* **deps:** update rust crate pyo3 to 0.30.0 ([#1914](https://github.com/CaffeeLake/modelaudit/issues/1914)) ([415819f](https://github.com/CaffeeLake/modelaudit/commit/415819fa0b58d097dd201c0fa3f41eba33431c78))
+* improve scanner coverage and preserve per-member diagnostics ([#1942](https://github.com/CaffeeLake/modelaudit/issues/1942)) ([71aa359](https://github.com/CaffeeLake/modelaudit/commit/71aa359096c83f84b8fc3831171f63ccb6a60d47))
+* **picklescan:** bound post-budget evidence and isolate provisional frame warnings ([#2302](https://github.com/CaffeeLake/modelaudit/issues/2302)) ([95edb04](https://github.com/CaffeeLake/modelaudit/commit/95edb041280b75e15e15466272bcd6fe55c1091e))
+* **picklescan:** bound repeated scalar probe work ([#1878](https://github.com/CaffeeLake/modelaudit/issues/1878)) ([3b63c24](https://github.com/CaffeeLake/modelaudit/commit/3b63c240906122cbd95f573baa3c82901a38b0cf))
+* **picklescan:** describe non-allowlisted globals used in invocations ([#1951](https://github.com/CaffeeLake/modelaudit/issues/1951)) ([4b7cd0a](https://github.com/CaffeeLake/modelaudit/commit/4b7cd0ab91d5daca7f7ce3c6ee3e008963bd3de4))
+* **picklescan:** detect lazy import calls and share PyTorch literal matching ([#2069](https://github.com/CaffeeLake/modelaudit/issues/2069)) ([48c8bad](https://github.com/CaffeeLake/modelaudit/commit/48c8bad3f205faa9ee1fac978a9bfe36821e1f35))
+* **picklescan:** honor read policy before consuming streams ([#2282](https://github.com/CaffeeLake/modelaudit/issues/2282)) ([5d36fcb](https://github.com/CaffeeLake/modelaudit/commit/5d36fcb191a5cab7cf5e67e87b54c0ca5ee97062))
+* **picklescan:** isolate source parsing and validate import resolution ([#2365](https://github.com/CaffeeLake/modelaudit/issues/2365)) ([19d7223](https://github.com/CaffeeLake/modelaudit/commit/19d7223c445fbcaf273b1ff7092f641159ef4d36))
+* **picklescan:** keep escaped literal offsets on UTF-8 boundaries ([#2363](https://github.com/CaffeeLake/modelaudit/issues/2363)) ([551bf6d](https://github.com/CaffeeLake/modelaudit/commit/551bf6d559d106a4952653eba3cf1705cf738f7c))
+* **picklescan:** preserve invocation identity across iterative mapping lookups ([#2314](https://github.com/CaffeeLake/modelaudit/issues/2314)) ([85944a2](https://github.com/CaffeeLake/modelaudit/commit/85944a29a072b694aeddbb618aa7f340140e52de))
+* **picklescan:** preserve reference positions across the opcode budget ([#1997](https://github.com/CaffeeLake/modelaudit/issues/1997)) ([c700103](https://github.com/CaffeeLake/modelaudit/commit/c700103b8026998a640280c9d4c703758d4ed0dc))
+* **picklescan:** qualify frame warnings from encoded probes ([#2022](https://github.com/CaffeeLake/modelaudit/issues/2022)) ([098e156](https://github.com/CaffeeLake/modelaudit/commit/098e15605af4e789185ee70d9cf7a39f69dba687))
+* **picklescan:** refresh report context and explain stability failures ([#1931](https://github.com/CaffeeLake/modelaudit/issues/1931)) ([f9d9fff](https://github.com/CaffeeLake/modelaudit/commit/f9d9fffba0fad3e3cfbbebb3596f33773b238273))
+* **picklescan:** reject non-ASCII protocol 0 persistent IDs ([#1956](https://github.com/CaffeeLake/modelaudit/issues/1956)) ([e4cfd66](https://github.com/CaffeeLake/modelaudit/commit/e4cfd667dea45175f0cb87e63c4c490d53d502f5))
+* **picklescan:** report observed Latin-1 codec requests ([#1969](https://github.com/CaffeeLake/modelaudit/issues/1969)) ([76e1a8c](https://github.com/CaffeeLake/modelaudit/commit/76e1a8c9b754070e002893445fcf4cc868e6736f))
+* **picklescan:** restore Click 8.5 detection and Windows test portability ([#1864](https://github.com/CaffeeLake/modelaudit/issues/1864)) ([2838c99](https://github.com/CaffeeLake/modelaudit/commit/2838c9978c2254ae699c63712b311b2491d047a7))
+* **picklescan:** share bounded reads for bytecode and scan cache validation ([#2075](https://github.com/CaffeeLake/modelaudit/issues/2075)) ([216377d](https://github.com/CaffeeLake/modelaudit/commit/216377ddb146f43073cc119ed9f1f80d32ff131f))
+* **picklescan:** support standard CPython 3.14 ([#1907](https://github.com/CaffeeLake/modelaudit/issues/1907)) ([5cda52b](https://github.com/CaffeeLake/modelaudit/commit/5cda52b0698109e479d10394579cf2128bf3d577))
+* **picklescan:** track shared objects and bound native pickle evaluation ([#2364](https://github.com/CaffeeLake/modelaudit/issues/2364)) ([6624ab7](https://github.com/CaffeeLake/modelaudit/commit/6624ab7be44eeda99f9ec1a5ebeef6acee9c09ba))
+* **picklescan:** validate archive views and bound scan coverage ([#2366](https://github.com/CaffeeLake/modelaudit/issues/2366)) ([4d3e617](https://github.com/CaffeeLake/modelaudit/commit/4d3e61769d21fc13371679b7acb390992dff2129))
+* **picklescan:** validate source encodings and limit bytecode recompilation ([#2078](https://github.com/CaffeeLake/modelaudit/issues/2078)) ([acde5b2](https://github.com/CaffeeLake/modelaudit/commit/acde5b22b023b6c7749204c48ebc2cfd59baad7e))
+* **picklescan:** validate storage IDs in large PyTorch checkpoints ([#1957](https://github.com/CaffeeLake/modelaudit/issues/1957)) ([adc0dc4](https://github.com/CaffeeLake/modelaudit/commit/adc0dc47eea2e5843221143b07062cdd9ced4c44))
+* **picklescan:** validate ZIP storage IDs and retain evidence across provider changes ([#2333](https://github.com/CaffeeLake/modelaudit/issues/2333)) ([66c7343](https://github.com/CaffeeLake/modelaudit/commit/66c7343c2f678151052ffe4ff5643bb409191b52))
+* **pytorch:** attribute verified legacy TorchScript controls to the native loader ([#2025](https://github.com/CaffeeLake/modelaudit/issues/2025)) ([78936e3](https://github.com/CaffeeLake/modelaudit/commit/78936e307bbd71320f9d6e2d8f335dddbc3e3fa5))
+* **pytorch:** clear warnings for verified legacy model loading ([#2101](https://github.com/CaffeeLake/modelaudit/issues/2101)) ([e4249ff](https://github.com/CaffeeLake/modelaudit/commit/e4249ff469f62195561606160cf935eea9a6d81c))
+* **pytorch:** stop searching verified numeric weights for standalone pickles ([#2092](https://github.com/CaffeeLake/modelaudit/issues/2092)) ([342a28d](https://github.com/CaffeeLake/modelaudit/commit/342a28d5a60fc023553ff8b06a32644025afa112))
+* refresh importer snapshots between pickle scans ([#1877](https://github.com/CaffeeLake/modelaudit/issues/1877)) ([9b60dd2](https://github.com/CaffeeLake/modelaudit/commit/9b60dd239f7b0bd20a6016afda97275c7b40bb4f))
+* retain distinct archive findings across both packages and rotate the cache schema ([#2355](https://github.com/CaffeeLake/modelaudit/issues/2355)) ([00a43f7](https://github.com/CaffeeLake/modelaudit/commit/00a43f75a5356d80e15b78d0267db0b0593ff74c))
+* **routing:** avoid pickle false positives on license text ([#1911](https://github.com/CaffeeLake/modelaudit/issues/1911)) ([6128247](https://github.com/CaffeeLake/modelaudit/commit/6128247b084f3bb64724706ab037c7de8ab242f5))
+* **scanners:** enforce archive and companion checks in ModelAudit ([#2367](https://github.com/CaffeeLake/modelaudit/issues/2367)) ([63e6a8d](https://github.com/CaffeeLake/modelaudit/commit/63e6a8d4fef9d70188588076075cacb9b12f39c2))
+* stop flagging normal PyTorch and Transformers checkpoints ([#2051](https://github.com/CaffeeLake/modelaudit/issues/2051)) ([f10748f](https://github.com/CaffeeLake/modelaudit/commit/f10748f32c5a2f5c1f3bd07ac283eab91a6ae12b))
+
+
+### Performance Improvements
+
+* **picklescan:** avoid redundant work when building reports ([#2001](https://github.com/CaffeeLake/modelaudit/issues/2001)) ([a5ef97b](https://github.com/CaffeeLake/modelaudit/commit/a5ef97b1121147a5b1f88c2de89b7b76eafff332))
+* **picklescan:** avoid repeated copies while traversing pickle streams ([#2019](https://github.com/CaffeeLake/modelaudit/issues/2019)) ([e4230d6](https://github.com/CaffeeLake/modelaudit/commit/e4230d65d09fd7eefc96b50b19a68be353704cb1))
+* **picklescan:** bound reference tracking and avoid reducer operand copies ([#2018](https://github.com/CaffeeLake/modelaudit/issues/2018)) ([31d8520](https://github.com/CaffeeLake/modelaudit/commit/31d85203686d18affc3dfb664d683b9956c46a8d))
+* reuse assignment walks during call graph analysis ([#2182](https://github.com/CaffeeLake/modelaudit/issues/2182)) ([c34a48b](https://github.com/CaffeeLake/modelaudit/commit/c34a48bdfac8448d1c276ca5d09ee5f74e540bd8))
+* reuse instruction paths for the original ZIP reader ([#2150](https://github.com/CaffeeLake/modelaudit/issues/2150)) ([f886a92](https://github.com/CaffeeLake/modelaudit/commit/f886a929a971570c1fa8c8fe9e14fdba34495b27))
+* reuse syntax and bytecode in pickle call graph analysis ([#2216](https://github.com/CaffeeLake/modelaudit/issues/2216)) ([7427e63](https://github.com/CaffeeLake/modelaudit/commit/7427e6306f7648ace484923c0e4160dd6b02a70e))
+
 ## [Unreleased]
 
 [Commits since the latest release](https://github.com/promptfoo/modelaudit/compare/modelaudit-picklescan-v0.2.1...main). To preview pending [release note fragments](changes/), run `python scripts/release_notes.py pending --package modelaudit-picklescan` from the repository root.
